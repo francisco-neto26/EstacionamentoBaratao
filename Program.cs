@@ -1,29 +1,43 @@
+using Microsoft.EntityFrameworkCore;
+using EstacionamentoBaratao.Data;
+using EstacionamentoBaratao.Repositories;
+using EstacionamentoBaratao.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Registra o banco de dados SQLite
+builder.Services.AddDbContext<EstacionamentoContext>(opcoes =>
+    opcoes.UseSqlite(builder.Configuration
+        .GetConnectionString("ConexaoPadrao")));
+
+// Registra os Repositories (injeção de dependência)
+builder.Services.AddScoped<ITabelaPrecoRepository, TabelaPrecoRepository>();
+builder.Services.AddScoped<IRegistroVeiculoRepository, RegistroVeiculoRepository>();
+
+// Registra os Services (injeção de dependência)
+builder.Services.AddScoped<ICalculadoraDePreco, CalculadoraDePreco>();
+
+// Registra o MVC
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (!app.Environment.IsDevelopment())
+// Cria/atualiza o banco de dados automaticamente ao iniciar
+using (var escopo = app.Services.CreateScope())
 {
-    app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-    app.UseHsts();
+    var contexto = escopo.ServiceProvider
+        .GetRequiredService<EstacionamentoContext>();
+    contexto.Database.Migrate();
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 app.UseRouting();
-
 app.UseAuthorization();
 
-app.MapStaticAssets();
-
+// Rota padrão aponta para o Estacionamento
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
-
+    pattern: "{controller=Estacionamento}/{action=Index}/{id?}");
 
 app.Run();

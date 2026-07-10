@@ -1,0 +1,61 @@
+@model EstacionamentoBaratao.ViewModels.HistoricoTabelaPrecoViewModel
+
+@{
+    ViewData["Title"] = "Histórico de Alterações";
+}
+
+<div class="pagina-cabecalho">
+    <div>
+        <h1 class="pagina-titulo">Histórico de Alterações</h1>
+        <p class="pagina-descricao">
+            Vigência: @Model.Tabela.DataInicio.ToString("dd/MM/yyyy")
+            até @Model.Tabela.DataFim.ToString("dd/MM/yyyy")
+            &mdash;
+            Hora inicial: R$ @Model.Tabela.ValorHoraInicial.ToString("F2")
+            &mdash;
+            Hora adicional: R$ @Model.Tabela.ValorHoraAdicional.ToString("F2")
+        </p>
+    </div>
+    <a asp-action="Index" class="btn-sistema btn-outline">Voltar</a>
+</div>
+
+<div class="card-sistema">
+    @if (!Model.Historico.Any())
+    {
+        <div class="estado-vazio">
+            <p>Nenhuma alteração registrada para esta tabela.</p>
+        </div>
+    }
+    else
+    {
+        <table class="tabela-sistema">
+            <thead>
+                <tr>
+                    <th>Data da Alteração</th>
+                    <th>Tipo</th>
+                    <th>Início da Vigência</th>
+                    <th>Fim da Vigência</th>
+                    <th>Hora Inicial</th>
+                    <th>Hora Adicional</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Historico)
+                {
+                    <tr>
+                        <td>@item.DataAlteracao.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            <span class="badge-status @(item.TipoAlteracao == "Criação" ? "badge-finalizado" : "badge-no-patio")">
+                                @item.TipoAlteracao
+                            </span>
+                        </td>
+                        <td>@item.DataInicio.ToString("dd/MM/yyyy")</td>
+                        <td>@item.DataFim.ToString("dd/MM/yyyy")</td>
+                        <td>R$ @item.ValorHoraInicial.ToString("F2")</td>
+                        <td>R$ @item.ValorHoraAdicional.ToString("F2")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

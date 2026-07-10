@@ -1,0 +1,59 @@
+@model List<EstacionamentoBaratao.Models.TabelaPreco>
+
+@{
+    ViewData["Title"] = "Tabela de Preços";
+}
+
+<div class="pagina-cabecalho">
+    <div>
+        <h1 class="pagina-titulo">Tabela de Preços</h1>
+        <p class="pagina-descricao">Gerencie os valores e períodos de vigência</p>
+    </div>
+    <a asp-action="Criar" class="btn-sistema btn-primario">Nova Tabela</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alerta alerta-erro">
+        Nenhuma tabela de preços cadastrada. Cadastre uma antes de registrar entradas.
+    </div>
+}
+else
+{
+    <div class="card-sistema">
+        <table class="tabela-sistema">
+            <thead>
+                <tr>
+                    <th>Início da Vigência</th>
+                    <th>Fim da Vigência</th>
+                    <th>Hora Inicial</th>
+                    <th>Hora Adicional</th>
+                    <th style="text-align:right; padding-right:1.5rem">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var tabela in Model)
+                {
+                    <tr>
+                        <td>@tabela.DataInicio.ToString("dd/MM/yyyy")</td>
+                        <td>@tabela.DataFim.ToString("dd/MM/yyyy")</td>
+                        <td>R$ @tabela.ValorHoraInicial.ToString("F2")</td>
+                        <td>R$ @tabela.ValorHoraAdicional.ToString("F2")</td>
+                        <td style="text-align:right; padding-right:1.25rem">
+                            <div style="display:flex; gap:0.4rem; justify-content:flex-end">
+                                <a asp-action="Historico" asp-route-id="@tabela.Id"
+                                   class="btn-sistema btn-outline">Histórico</a>
+                                <a asp-action="Editar" asp-route-id="@tabela.Id" class="btn-sistema btn-aviso">Editar</a>
+                                <form asp-action="Remover" asp-route-id="@tabela.Id" method="post" style="display:inline"
+                                      onsubmit="return confirm('Deseja remover esta tabela de preços?')">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn-sistema btn-perigo">Remover</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

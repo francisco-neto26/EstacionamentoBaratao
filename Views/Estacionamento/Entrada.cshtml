@@ -1,0 +1,63 @@
+@{
+    ViewData["Title"] = "Registrar Entrada";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="pagina-cabecalho">
+            <div>
+                <h1 class="pagina-titulo">Registrar Entrada</h1>
+                <p class="pagina-descricao">Informe a placa do veículo</p>
+            </div>
+        </div>
+
+        <div class="card-sistema">
+            <div class="card-sistema-body">
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alerta alerta-erro">
+                        @foreach (var erro in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <div>@erro.ErrorMessage</div>
+                        }
+                    </div>
+                }
+
+                <form asp-action="Entrada" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-grupo">
+                        <label class="form-label-sistema" for="placa">Placa do Veículo</label>
+                        <input type="text" id="placa" name="placa" class="form-input-sistema"
+                               placeholder="Ex: ABC-1234 ou ABC-1A23" maxlength="8"
+                               pattern="[A-Za-z]{3}-(\d{4}|\d[A-Za-z]\d{2})" title="Use o formato AAA-1111 ou AAA-1A11"
+                               style="text-transform: uppercase; font-weight: 600; letter-spacing: 1px;" required />
+                        <small style="color: var(--cor-texto-suave); font-size:0.78rem">
+                            Formatos aceitos: ABC-1234 (antigo) ou ABC-1A23 (Mercosul)
+                        </small>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label class="form-label-sistema">Horário de Entrada</label>
+                        <input type="text" class="form-input-sistema" value="@DateTime.Now.ToString("dd/MM/yyyy HH:mm")"
+                               disabled />
+                        <small style="color: var(--cor-texto-suave); font-size:0.78rem">
+                            Registrado automaticamente no momento da confirmação.
+                        </small>
+                    </div>
+
+                    <div style="display:flex; flex-direction:column; gap:0.5rem; margin-top:1.5rem">
+                        <button type="submit" class="btn-sistema btn-sucesso btn-lg-sistema">
+                            Confirmar Entrada
+                        </button>
+                        <a asp-action="Index" class="btn-sistema btn-outline btn-lg-sistema">
+                            Cancelar
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

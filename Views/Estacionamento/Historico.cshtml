@@ -1,0 +1,87 @@
+@model List<EstacionamentoBaratao.Models.RegistroVeiculo>
+
+@{
+    ViewData["Title"] = "Histórico";
+}
+
+<div class="pagina-cabecalho">
+    <div>
+        <h1 class="pagina-titulo">Histórico</h1>
+        <p class="pagina-descricao">Todos os registros do estacionamento</p>
+    </div>
+</div>
+
+<form asp-action="Historico" method="get">
+    <div class="campo-busca">
+        <input type="text" name="placa" class="form-input-sistema"
+               placeholder="Buscar por placa..."
+               value="@ViewBag.PlacaBuscada"
+               style="text-transform: uppercase; max-width: 300px" />
+        <button type="submit" class="btn-sistema btn-primario">Buscar</button>
+        <a asp-action="Historico" class="btn-sistema btn-outline">Limpar</a>
+    </div>
+</form>
+
+<div class="card-sistema">
+    @if (!Model.Any())
+    {
+        <div class="estado-vazio">
+            <p>Nenhum registro encontrado.</p>
+        </div>
+    }
+    else
+    {
+        <table class="tabela-sistema">
+            <thead>
+                <tr>
+                    <th>Placa</th>
+                    <th>Entrada</th>
+                    <th>Saída</th>
+                    <th>Duração</th>
+                    <th>Valor Pago</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var registro in Model)
+                {
+                    <tr>
+                        <td><span class="badge-placa">@registro.Placa</span></td>
+                        <td>@registro.HorarioEntrada.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            @(registro.HorarioSaida.HasValue
+                                ? registro.HorarioSaida.Value.ToString("dd/MM/yyyy HH:mm")
+                                : "—")
+                        </td>
+                        <td>
+                            @if (registro.HorarioSaida.HasValue)
+                            {
+                                var dur = registro.HorarioSaida.Value - registro.HorarioEntrada;
+                                <span>@((int)dur.TotalHours)h @dur.Minutes min</span>
+                            }
+                            else
+                            {
+                                <span>—</span>
+                            }
+                        </td>
+                        <td>
+                            @(registro.ValorPago.HasValue
+                                ? $"R$ {registro.ValorPago.Value:F2}"
+                                : "—")
+                        </td>
+                        <td>
+                            @if (registro.HorarioSaida == null)
+                            {
+                                <span class="badge-status badge-no-patio">No pátio</span>
+                            }
+                            else
+                            {
+                                <span class="badge-status badge-finalizado">Finalizado</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

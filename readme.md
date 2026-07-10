@@ -1,8 +1,8 @@
-# EstacionamentoBaratao 🚗
+# EstacionamentoBaratao
 
 Sistema web para controle de estacionamento com registro de entrada e saída de veículos, cálculo automático de valores e tabela de preços parametrizável por vigência.
 
-## 🛠️ Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 - **Linguagem:** C# 12
 - **Framework:** ASP.NET Core MVC (.NET 8)
@@ -11,7 +11,7 @@ Sistema web para controle de estacionamento com registro de entrada e saída de 
 - **Consultas:** LINQ
 - **Padrões de Projeto:** Repository Pattern, MVC, Service Layer
 
-## 📋 Funcionalidades
+## Funcionalidades
 
 - Registro de entrada e saída de veículos por placa
 - Tabela de preços com controle de vigência (data início e fim)
@@ -20,7 +20,7 @@ Sistema web para controle de estacionamento com registro de entrada e saída de 
   - Hora adicional com tolerância de 10 minutos por hora
 - Busca de veículo por placa
 
-## 🚀 Como Instalar e Usar
+## Como Instalar e Usar
 
 ### Pré-requisitos
 
@@ -54,7 +54,7 @@ dotnet run
 http://localhost:5096
 ```
 
-## 📁 Estrutura do Projeto
+## Estrutura do Projeto
 
 ```
 EstacionamentoCarro/

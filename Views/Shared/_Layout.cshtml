@@ -1,50 +1,123 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="pt-br">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - EstacionamentoBaratao</title>
-    <script type="importmap"></script>
+    <meta name="description" content="Sistema de controle de estacionamento" />
+    <title>@ViewData["Title"] - Estacionamento Baratão</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/EstacionamentoBaratao.styles.css" asp-append-version="true" />
 </head>
+
+<!-- Modal: Busca de veículo para registrar saída -->
+<div class="modal fade" id="modalSaida" tabindex="-1" aria-labelledby="modalSaidaTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 0.5rem; border: 1px solid var(--cor-borda); overflow: hidden;">
+            <div class="modal-header"
+                 style="background-color: var(--cor-primaria); border-bottom: none; padding: 1rem 1.5rem;">
+                <h5 class="modal-title" id="modalSaidaTitulo"
+                    style="color: #ffffff; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 1rem;">
+                    Registrar Saída de Veículo
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body" style="padding: 1.5rem; background-color: #ffffff;">
+                <form asp-controller="Estacionamento" asp-action="BuscarParaSaida" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="form-grupo">
+                        <label class="form-label-sistema" for="placaSaida">Placa do Veículo</label>
+                        <input type="text" id="placaSaida" name="placa" class="form-input-sistema"
+                               placeholder="Ex: ABC-1234 ou ABC-1A23" maxlength="8"
+                               style="text-transform: uppercase; font-weight: 600; letter-spacing: 1px;" required />
+                        <small
+                            style="color: var(--cor-texto-suave); font-size: 0.78rem; margin-top: 0.3rem; display: block;">
+                            O veículo deve estar registrado no pátio.
+                        </small>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1.25rem;">
+                        <button type="submit" class="btn-sistema btn-perigo btn-lg-sistema">
+                            Buscar e Registrar Saída
+                        </button>
+                        <button type="button" class="btn-sistema btn-outline btn-lg-sistema" data-bs-dismiss="modal">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">EstacionamentoBaratao</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+
+    <nav class="navbar navbar-expand-lg navbar-sistema mb-4">
+        <div class="container">
+            <a class="navbar-brand text-decoration-none" asp-controller="Estacionamento" asp-action="Index">
+                <span class="navbar-marca-titulo">Estacionamento Baratão</span>
+                <span class="navbar-marca-subtitulo">Sistema de Controle</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-label="Menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto gap-1 align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-sistema" asp-controller="Estacionamento"
+                           asp-action="Index">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-sistema" asp-controller="Estacionamento"
+                           asp-action="Historico">Histórico</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-sistema" asp-controller="TabelaPreco" asp-action="Index">Tabela de
+                            Preços</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        <li class="nav-item ms-2">
+                            <a class="btn-sistema btn-sucesso" asp-controller="Estacionamento" asp-action="Entrada">
+                                Registrar Entrada
+                            </a>
+                        </li>
+                        <li class="nav-item ms-1">
+                            <button class="btn-sistema btn-perigo" data-bs-toggle="modal" data-bs-target="#modalSaida"
+                                    type="button">
+                                Registrar Saída
+                            </button>
                         </li>
                     </ul>
                 </div>
             </div>
         </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - EstacionamentoBaratao - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        <div class="container pb-5">
+
+            @if (TempData["Erro"] != null)
+            {
+                <div class="alerta alerta-erro" role="alert">@TempData["Erro"]</div>
+            }
+
+            @if (TempData["Sucesso"] != null)
+            {
+                <div class="alerta alerta-sucesso" role="alert">@TempData["Sucesso"]</div>
+            }
+
+            @RenderBody()
+
         </div>
-    </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
-</body>
+
+        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+        <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/pt.js"></script>
+        @await RenderSectionAsync("Scripts", required: false)
+
+    </body>
+
 </html>

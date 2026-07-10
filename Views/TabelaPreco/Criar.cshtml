@@ -1,0 +1,75 @@
+@model EstacionamentoBaratao.Models.TabelaPreco
+
+@{
+    ViewData["Title"] = "Nova Tabela de Preço";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="pagina-cabecalho">
+            <div>
+                <h1 class="pagina-titulo">Nova Tabela de Preço</h1>
+                <p class="pagina-descricao">Defina os valores e o período de vigência</p>
+            </div>
+        </div>
+
+        <div class="card-sistema">
+            <div class="card-sistema-body">
+                <form asp-action="Criar" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="alerta alerta-erro"></div>
+
+                    <div class="form-grupo">
+                        <label asp-for="DataInicio" class="form-label-sistema"></label>
+                        <input asp-for="DataInicio" type="date" class="form-input-sistema" />
+                        <span asp-validation-for="DataInicio" class="form-erro"></span>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label asp-for="DataFim" class="form-label-sistema"></label>
+                        <input asp-for="DataFim" type="date" class="form-input-sistema" />
+                        <span asp-validation-for="DataFim" class="form-erro"></span>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label asp-for="ValorHoraInicial" class="form-label-sistema"></label>
+                        <input asp-for="ValorHoraInicial" type="number" step="0.01"
+                               class="form-input-sistema" placeholder="Ex: 5.00" />
+                        <span asp-validation-for="ValorHoraInicial" class="form-erro"></span>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label asp-for="ValorHoraAdicional" class="form-label-sistema"></label>
+                        <input asp-for="ValorHoraAdicional" type="number" step="0.01"
+                               class="form-input-sistema" placeholder="Ex: 3.00" />
+                        <span asp-validation-for="ValorHoraAdicional" class="form-erro"></span>
+                    </div>
+
+                    <div style="display:flex; flex-direction:column; gap:0.5rem; margin-top:1.5rem">
+                        <button type="submit" class="btn-sistema btn-primario btn-lg-sistema">
+                            Salvar
+                        </button>
+                        <a asp-action="Index" class="btn-sistema btn-outline btn-lg-sistema">
+                            Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        var opcoesPadrao = {
+            locale: "pt",
+            dateFormat: "Y-m-d",
+            altInput: true,
+            altFormat: "d/m/Y",
+            allowInput: true
+        };
+        flatpickr("#DataInicio", opcoesPadrao);
+        flatpickr("#DataFim", opcoesPadrao);
+    </script>
+}

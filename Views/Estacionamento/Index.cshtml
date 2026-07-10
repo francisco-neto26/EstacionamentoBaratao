@@ -1,0 +1,75 @@
+@model EstacionamentoBaratao.ViewModels.PatioDashboardViewModel
+
+@{
+    ViewData["Title"] = "Pátio";
+}
+
+<div class="pagina-cabecalho">
+    <div>
+        <h1 class="pagina-titulo">Dashboard</h1>
+        <p class="pagina-descricao">Visão geral do estacionamento em tempo real</p>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card-stat azul">
+            <div class="stat-numero azul">@Model.TotalVeiculosNoPatio</div>
+            <div class="stat-rotulo">Veículos no Pátio</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-stat verde">
+            <div class="stat-numero verde">@Model.TotalAtendimentosHoje</div>
+            <div class="stat-rotulo">Atendimentos Hoje</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-stat amarelo">
+            <div class="stat-numero amarelo">R$ @Model.FaturamentoDia.ToString("F2")</div>
+            <div class="stat-rotulo">Faturamento do Dia</div>
+        </div>
+    </div>
+</div>
+
+<div class="card-sistema">
+    <div class="card-sistema-header">
+        <span>Veículos no Pátio</span>
+        <span class="stat-rotulo">@DateTime.Now.ToString("dd/MM/yyyy HH:mm")</span>
+    </div>
+
+    @if (!Model.VeiculosNoPatio.Any())
+    {
+        <div class="estado-vazio">
+            <p>Nenhum veículo no pátio no momento.</p>
+        </div>
+    }
+    else
+    {
+        <table class="tabela-sistema">
+            <thead>
+                <tr>
+                    <th>Placa</th>
+                    <th>Horário de Entrada</th>
+                    <th>Tempo no Pátio</th>
+                    <th style="text-align:right; padding-right:1.5rem">Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var registro in Model.VeiculosNoPatio)
+                {
+                    var tempo = DateTime.Now - registro.HorarioEntrada;
+                    <tr>
+                        <td><span class="badge-placa">@registro.Placa</span></td>
+                        <td>@registro.HorarioEntrada.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@((int)tempo.TotalHours)h @tempo.Minutes min</td>
+                        <td style="text-align:right; padding-right:1.5rem">
+                            <a asp-action="Saida" asp-route-id="@registro.Id"
+                               class="btn-sistema btn-perigo">Registrar Saída</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

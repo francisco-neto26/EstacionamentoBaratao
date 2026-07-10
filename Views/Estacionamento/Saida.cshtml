@@ -1,0 +1,69 @@
+@model EstacionamentoBaratao.Models.RegistroVeiculo
+
+@{
+    ViewData["Title"] = "Registrar Saída";
+    var duracao = (TimeSpan)ViewBag.Duracao;
+    var horarioSaida = (DateTime)ViewBag.HorarioSaida;
+    var valorCalculado = (decimal)ViewBag.ValorCalculado;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="pagina-cabecalho">
+            <div>
+                <h1 class="pagina-titulo">Registrar Saída</h1>
+                <p class="pagina-descricao">Confirme os dados antes de finalizar</p>
+            </div>
+        </div>
+
+        <div class="card-sistema">
+            <div class="card-sistema-header">Resumo da Permanência</div>
+            <div class="card-sistema-body" style="padding:0">
+
+                <div class="resumo-saida">
+                    <div class="resumo-linha">
+                        <span class="resumo-chave">Placa</span>
+                        <span class="resumo-valor">
+                            <span class="badge-placa">@Model.Placa</span>
+                        </span>
+                    </div>
+                    <div class="resumo-linha">
+                        <span class="resumo-chave">Horário de Entrada</span>
+                        <span class="resumo-valor">
+                            @Model.HorarioEntrada.ToString("dd/MM/yyyy HH:mm")
+                        </span>
+                    </div>
+                    <div class="resumo-linha">
+                        <span class="resumo-chave">Horário de Saída</span>
+                        <span class="resumo-valor">@horarioSaida.ToString("dd/MM/yyyy HH:mm")</span>
+                    </div>
+                    <div class="resumo-linha">
+                        <span class="resumo-chave">Duração</span>
+                        <span class="resumo-valor">
+                            @((int)duracao.TotalHours)h @duracao.Minutes min
+                        </span>
+                    </div>
+                    <div class="resumo-linha destaque">
+                        <span class="resumo-chave">Valor a Pagar</span>
+                        <span class="valor-total">R$ @valorCalculado.ToString("F2")</span>
+                    </div>
+                </div>
+
+                <div style="padding: 1.25rem; display:flex; flex-direction:column; gap:0.5rem">
+                    <form asp-action="ConfirmarSaida" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <button type="submit" class="btn-sistema btn-perigo btn-lg-sistema">
+                            Confirmar Saída e Registrar Cobrança
+                        </button>
+                    </form>
+                    <a asp-action="Index" class="btn-sistema btn-outline btn-lg-sistema">
+                        Cancelar
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
